@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fühlen – sich fühlen – sich anfühlen</title>
+<style>
+  :root { --ink:#243247; --muted:#66758a; --line:#dce4ed; --paper:#f5f8fc; --blue:#245b91; --blue2:#eaf2fb; --green:#23734b; --red:#b33d3d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { width:min(900px, calc(100% - 28px)); margin:28px auto 50px; }
+  header { background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px; margin-bottom:18px; }
+  h1 { margin:0 0 8px; font-size:clamp(25px,4vw,36px); line-height:1.2; }
+  h2 { font-size:21px; margin:0 0 12px; }
+  .sub { color:var(--muted); margin:0; }
+  .verbs { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-top:20px; }
+  .verb { background:var(--blue2); border-radius:12px; padding:13px 15px; }
+  .verb b { display:block; color:var(--blue); font-size:18px; }
+  .verb span { color:var(--muted); font-size:14px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px; margin:16px 0; }
+  .tasknote { color:var(--muted); margin:-4px 0 16px; }
+  .item { padding:13px 0; border-top:1px solid #edf1f5; }
+  .item:first-of-type { border-top:0; }
+  .sentence { margin-bottom:8px; }
+  input.answer { width:min(100%,310px); padding:9px 11px; border:1px solid #bdc9d8; border-radius:8px; font:inherit; }
+  input.answer:focus { outline:2px solid #9fc2e8; border-color:var(--blue); }
+  .feedback { min-height:22px; font-size:14px; margin-top:5px; }
+  .correct { color:var(--green); } .wrong { color:var(--red); }
+  button { border:0; border-radius:9px; padding:11px 17px; font:600 15px system-ui; cursor:pointer; }
+  .check { color:white; background:var(--blue); }
+  .reset { color:var(--blue); background:var(--blue2); margin-left:7px; }
+  .result { font-weight:700; margin-left:10px; }
+  .hint { color:var(--muted); font-size:14px; }
+  @media(max-width:560px) { main{margin-top:14px} header,section{padding:18px} input.answer{width:100%; margin-top:5px} .reset{margin:8px 0 0 0} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>fühlen – sich fühlen – sich anfühlen</h1>
+  <p class="sub">Три похожих выражения: учимся различать их и употреблять в Präsens и Perfekt.</p>
+  <div class="verbs">
+    <div class="verb"><b>fühlen + Akkusativ</b><span>чувствовать что-либо</span></div>
+    <div class="verb"><b>sich fühlen</b><span>чувствовать себя, ощущать своё состояние</span></div>
+    <div class="verb"><b>sich anfühlen</b><span>быть на ощупь, ощущаться при прикосновении</span></div>
+  </div>
+</header>
+
+<section id="task1">
+  <h2>Задание 1. Präsens</h2>
+  <p class="tasknote">Вставьте подходящую форму глагола в настоящем времени. Обратите внимание на возвратное местоимение.</p>
+  <div class="item"><div class="sentence">1. Ich _______ mich heute müde.</div><input class="answer" data-answers="fühle" aria-label="Ответ 1"><div class="feedback"></div></div>
+  <div class="item"><div class="sentence">2. Wie _______ du dich nach dem Spaziergang?</div><input class="answer" data-answers="fühlst" aria-label="Ответ 2"><div class="feedback"></div></div>
+  <div class="item"><div class="sentence">3. Der Pullover _______ sich sehr weich an.</div><input class="answer" data-answers="fühlt" aria-label="Ответ 3"><div class="feedback"></div></div>
+  <div class="item"><div class="sentence">4. Ich _______ den kalten Wind im Gesicht.</div><input class="answer" data-answers="fühle" aria-label="Ответ 4"><div class="feedback"></div></div>
+  <div class="item"><div class="sentence">5. Die Hände _______ sich kalt an.</div><input class="answer" data-answers="fühlen" aria-label="Ответ 5"><div class="feedback"></div></div>
+  <button class="check" onclick="checkTask('task1')">Проверить</button><button class="reset" onclick="resetTask('task1')">Сбросить</button><span class="result" aria-live="polite"></span>
+</section>
+
+<section id="task2">
+  <h2>Задание 2. Perfekt</h2>
+  <p class="tasknote">Поставьте глагол в Perfekt. Впишите полную форму, включая haben и возвратное местоимение, если оно нужно.</p>
+  <div class="item"><div class="sentence">1. Ich _______ mich gestern sehr gut _______. (sich fühlen)</div><input class="answer" data-answers="habe mich gefühlt" aria-label="Ответ 1"><div class="feedback"></div></div>
+  <div class="item"><div class="sentence">2. Sie _______ den Schmerz sofort _______. (fühlen)</div><input class="answer" data-answers="hat gefühlt" aria-label="Ответ 2"><div class="feedback"></div></div>
+  <div class="item"><div class="sentence">3. Der Stoff _______ sich rau _______. (sich anfühlen)</div><input class="answer" data-answers="hat sich rau angefühlt" aria-label="Ответ 3"><div class="feedback"></div></div>
+  <div class="item"><div class="sentence">4. Wie _______ du dich heute _______? (sich fühlen)</div><input class="answer" data-answers="hast du dich gefühlt" aria-label="Ответ 4"><div class="feedback"></div></div>
+  <div class="item"><div class="sentence">5. Das Wasser _______ sich angenehm warm _______. (sich anfühlen)</div><input class="answer" data-answers="hat sich angenehm warm angefühlt" aria-label="Ответ 5"><div class="feedback"></div></div>
+  <button class="check" onclick="checkTask('task2')">Проверить</button><button class="reset" onclick="resetTask('task2')">Сбросить</button><span class="result" aria-live="polite"></span>
+</section>
+
+<section id="task3">
+  <h2>Задание 3. Переведите на немецкий</h2>
+  <p class="tasknote">Напишите перевод. Допускаются варианты, если они грамматически верны.</p>
+  <div class="item"><div class="sentence">1. Я сегодня чувствую себя хорошо.</div><input class="answer" data-answers="ich fühle mich heute gut|heute fühle ich mich gut" aria-label="Перевод 1"><div class="feedback"></div></div>
+  <div class="item"><div class="sentence">2. Она почувствовала холодный ветер.</div><input class="answer" data-answers="sie hat den kalten wind gefühlt|sie hat den kalten wind gespürt" aria-label="Перевод 2"><div class="feedback"></div></div>
+  <div class="item"><div class="sentence">3. Эта ткань приятная на ощупь.</div><input class="answer" data-answers="dieser stoff fühlt sich angenehm an|der stoff fühlt sich angenehm an" aria-label="Перевод 3"><div class="feedback"></div></div>
+  <div class="item"><div class="sentence">4. Как ты чувствовал(а) себя вчера?</div><input class="answer" data-answers="wie hast du dich gestern gefühlt" aria-label="Перевод 4"><div class="feedback"></div></div>
+  <div class="item"><div class="sentence">5. Мои руки кажутся холодными на ощупь.</div><input class="answer" data-answers="meine hände fühlen sich kalt an" aria-label="Перевод 5"><div class="feedback"></div></div>
+  <p class="hint">Подсказка: в переводе возможны и другие естественные варианты. Если ваш вариант не засчитался, обсудите его с преподавателем.</p>
+  <button class="check" onclick="checkTask('task3')">Проверить</button><button class="reset" onclick="resetTask('task3')">Сбросить</button><span class="result" aria-live="polite"></span>
+</section>
+<script>
+function normalize(s){return s.toLocaleLowerCase('de').trim().replace(/[.!?]/g,'').replace(/\s+/g,' ');}
+function checkTask(id){
+  const box=document.getElementById(id); let score=0;
+  box.querySelectorAll('input.answer').forEach(input=>{
+    const accepted=input.dataset.answers.split('|').map(normalize);
+    const ok=accepted.includes(normalize(input.value));
+    const fb=input.nextElementSibling;
+    fb.textContent=ok?'Верно!':'Проверьте ответ.';
+    fb.className='feedback '+(ok?'correct':'wrong');
+    if(ok) score++;
+  });
+  box.querySelector('.result').textContent=`Результат: ${score} из 5`;
+}
+function resetTask(id){
+  const box=document.getElementById(id);
+  box.querySelectorAll('input.answer').forEach(input=>{input.value=''; input.nextElementSibling.textContent=''; input.nextElementSibling.className='feedback';});
+  box.querySelector('.result').textContent='';
+}
+</script>
+</main>
+</body>
+</html>
