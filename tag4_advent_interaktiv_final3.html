@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deutsch im Advent – Tag 4</title>
+<style>
+:root{--ink:#283548;--muted:#68778a;--line:#dce4ec;--bg:#f5f8fc;--blue:#285d8e;--pale:#eaf2fa;--green:#24734d;--red:#b33d3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(850px,calc(100% - 26px));margin:22px auto 48px}
+header,.task{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;margin-bottom:16px}
+.kicker{font-weight:700;color:var(--blue);letter-spacing:.04em;font-size:13px}
+h1{font-size:clamp(25px,5vw,35px);line-height:1.2;margin:5px 0 8px}h2{font-size:21px;margin:0 0 6px}
+.sub,.hint{color:var(--muted)}.sub{margin:0}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}
+.person{background:var(--pale);border-radius:13px;padding:13px;text-align:center}
+.pic{font-size:42px;line-height:1.3}.person b{display:block;color:var(--blue)}.person small{color:var(--muted)}
+.task-intro{margin:0 0 16px;color:var(--muted)}
+.q{padding:15px 0;border-top:1px solid #edf1f5}.q:first-of-type{border-top:0}
+.qtitle{font-weight:650;margin-bottom:10px}
+.picture-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.pic-option{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;cursor:pointer;text-align:center;color:var(--ink);font:inherit}
+.pic-option .pic{display:block;font-size:38px}.pic-option.selected{border-color:var(--blue);background:var(--pale)}
+.pic-option.correct{border-color:var(--green)}.pic-option.incorrect{border-color:var(--red)}
+.feedback{min-height:22px;font-size:14px;margin-top:6px}.good{color:var(--green)}.bad{color:var(--red)}
+button{cursor:pointer} .mainbtn,.secondary{border:0;border-radius:10px;padding:11px 16px;font:600 15px system-ui}
+.mainbtn{background:var(--blue);color:white}.secondary{background:var(--pale);color:var(--blue);margin-left:7px}
+.result{font-weight:700;margin-top:12px}
+.build-area{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:10px;border:1px dashed #b9c8d8;border-radius:11px;background:#fafcff;margin:9px 0}
+.chip{border:1px solid #b9c8d8;background:white;color:var(--ink);border-radius:9px;padding:8px 11px;font:600 15px system-ui}
+.chip:disabled{opacity:.35;cursor:default}.chip.picked{background:var(--pale);border-color:var(--blue)}
+.letter-grid{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.letter{min-width:39px;height:42px;border:1px solid #b9c8d8;background:white;border-radius:9px;font-size:19px;font-weight:700;color:var(--ink)}
+.letter:disabled{opacity:.3}.answerline{font-size:20px;letter-spacing:3px;font-weight:700;min-height:34px}
+@media(max-width:540px){main{margin-top:12px}.people{gap:6px}.person{padding:8px 4px}.pic{font-size:34px}.person b{font-size:14px}.person small{font-size:11px}header,.task{padding:16px}.picture-options{gap:6px}.pic-option{font-size:13px;padding:8px 3px}.pic-option .pic{font-size:32px}.secondary{margin:8px 0 0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="kicker">DEUTSCH IM ADVENT · TAG 4</div>
+ <h1>Wer bringt die Geschenke?</h1>
+ <p class="sub">Кто приносит подарки? Выполняй задания, нажимая на картинки и карточки. Писать ничего не нужно.</p>
+ <div class="people">
+  <div class="person"><div class="pic">🎅</div><b>der Weihnachtsmann</b><small>Рождественский дед</small></div>
+  <div class="person"><div class="pic">👼</div><b>das Christkind</b><small>Христкинд</small></div>
+  <div class="person"><div class="pic">🎁</div><b>der Nikolaus</b><small>Святой Николай</small></div>
+ </div>
+</header>
+
+<section class="task" id="pictures">
+ <h2>1. Schau dir die Bilder an!</h2>
+ <p class="task-intro">Выбери картинку, которая подходит к вопросу.</p>
+ <div class="q" data-answer="nikolaus">
+  <div class="qtitle">1. Wer kommt am 6. Dezember?</div>
+  <div class="picture-options">
+   <button class="pic-option" data-value="weihnachtsmann"><span class="pic">🎅</span>Weihnachtsmann</button>
+   <button class="pic-option" data-value="christkind"><span class="pic">👼</span>Christkind</button>
+   <button class="pic-option" data-value="nikolaus"><span class="pic">🧑‍🎄</span>Nikolaus</button>
+  </div><div class="feedback"></div>
+ </div>
+ <div class="q" data-answer="christkind">
+  <div class="qtitle">2. Wer sieht aus wie ein Engel?</div>
+  <div class="picture-options">
+   <button class="pic-option" data-value="weihnachtsmann"><span class="pic">🎅</span>Weihnachtsmann</button>
+   <button class="pic-option" data-value="christkind"><span class="pic">👼</span>Christkind</button>
+   <button class="pic-option" data-value="nikolaus"><span class="pic">🧑‍🎄</span>Nikolaus</button>
+  </div><div class="feedback"></div>
+ </div>
+ <div class="q" data-answer="weihnachtsmann">
+  <div class="qtitle">3. Wer trägt einen roten Mantel?</div>
+  <div class="picture-options">
+   <button class="pic-option" data-value="weihnachtsmann"><span class="pic">🎅</span>Weihnachtsmann</button>
+   <button class="pic-option" data-value="christkind"><span class="pic">👼</span>Christkind</button>
+   <button class="pic-option" data-value="nikolaus"><span class="pic">🧑‍🎄</span>Nikolaus</button>
+  </div><div class="feedback"></div>
+ </div>
+ <div class="result" id="picResult"></div>
+</section>
+
+<section class="task" id="sentences">
+ <h2>2. Baue einen Satz!</h2>
+ <p class="task-intro">Составь предложение: нажимай на слова в правильном порядке. Если ошибся, нажми на слово в верхней строке, чтобы убрать его.</p>
+ <div class="q" data-words="Der Nikolaus kommt am 6. Dezember." data-parts="Der|Nikolaus|kommt|am|6.|Dezember.">
+  <div class="qtitle">1. Николаус приходит 6 декабря.</div>
+  <div class="build-area answerline"></div><div class="build-area wordbank"></div><div class="feedback"></div>
+ </div>
+ <div class="q" data-words="Das Christkind bringt Geschenke." data-parts="Das|Christkind|bringt|Geschenke.">
+  <div class="qtitle">2. Христкинд приносит подарки.</div>
+  <div class="build-area answerline"></div><div class="build-area wordbank"></div><div class="feedback"></div>
+ </div>
+ <div class="q" data-words="Die Bescherung ist an Heiligabend." data-parts="Die|Bescherung|ist|an|Heiligabend.">
+  <div class="qtitle">3. Вручение подарков происходит в Сочельник.</div>
+  <div class="build-area answerline"></div><div class="build-area wordbank"></div><div class="feedback"></div>
+ </div>
+</section>
+
+<section class="task" id="letters">
+ <h2>3. Buchstabensalat</h2>
+ <p class="task-intro">Собери слово. Нажимай на буквы по порядку.</p>
+ <div class="q" data-word="ENGEL" data-meaning="ангел">
+  <div class="qtitle">1. ангел</div><div class="answerline"></div><div class="letter-grid"></div><div class="feedback"></div>
+ </div>
+ <div class="q" data-word="KERZE" data-meaning="свеча">
+  <div class="qtitle">2. свеча</div><div class="answerline"></div><div class="letter-grid"></div><div class="feedback"></div>
+ </div>
+ <div class="q" data-word="GABE" data-meaning="дар, подарок">
+  <div class="qtitle">3. подарок (короткое слово)</div><div class="answerline"></div><div class="letter-grid"></div><div class="feedback"></div>
+ </div>
+ <div class="result" id="letterResult"></div>
+ <button class="mainbtn" type="button" onclick="resetLetters()">Начать заново</button>
+</section>
+<script>
+document.querySelectorAll('#pictures .q').forEach(q=>{
+ q.querySelectorAll('.pic-option').forEach(btn=>btn.addEventListener('click',()=>{
+  q.querySelectorAll('.pic-option').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');q.dataset.selected=btn.dataset.value;q.querySelector('.feedback').textContent='';
+ }));
+});
+function checkPictures(){
+ let score=0;document.querySelectorAll('#pictures .q').forEach(q=>{
+  const ok=q.dataset.selected===q.dataset.answer; if(ok)score++;
+  q.querySelectorAll('.pic-option').forEach(b=>{b.classList.remove('correct','incorrect');if(b.dataset.value===q.dataset.answer)b.classList.add('correct');else if(b.dataset.value===q.dataset.selected&&!ok)b.classList.add('incorrect');});
+  q.querySelector('.feedback').textContent=q.dataset.selected?(ok?'Верно!':'Попробуй ещё раз.'):'Сначала выбери картинку.';
+  q.querySelector('.feedback').className='feedback '+(ok?'good':'bad');
+ });
+ document.getElementById('picResult').textContent=`Результат: ${score} из 3`;
+}
+document.querySelectorAll('#pictures').forEach(s=>{const b=document.createElement('button');b.className='mainbtn';b.textContent='Проверить картинки';b.onclick=checkPictures;s.appendChild(b);});
+document.querySelectorAll('#sentences .q').forEach(q=>{
+ const bank=q.querySelector('.wordbank'),answer=q.querySelector('.answerline');
+ const parts=q.dataset.parts.split('|');const shuffledParts=shuffle(parts.map((word,id)=>({word,id})));let chosen=[];
+ function render(){answer.innerHTML='';chosen.forEach((w,i)=>{const b=document.createElement('button');b.className='chip picked';b.textContent=w;b.onclick=()=>{chosen.splice(i,1);render();};answer.appendChild(b);});
+ bank.innerHTML='';parts.forEach((w,i)=>{const used=chosen.filter(x=>x.id===i).length>0;const b=document.createElement('button');b.className='chip';b.textContent=w;b.disabled=used;b.onclick=()=>{chosen.push({word:w,id:i});render();};bank.appendChild(b);});
+ }
+ // Keep word and source index separately so repeated words remain selectable.
+ chosen=[];
+ function draw(){answer.innerHTML='';chosen.forEach((x,i)=>{const b=document.createElement('button');b.className='chip picked';b.textContent=x.word;b.onclick=()=>{chosen.splice(i,1);draw();};answer.appendChild(b);});bank.innerHTML='';shuffledParts.forEach(({word:w,id:i})=>{const b=document.createElement('button');b.className='chip';b.textContent=w;b.disabled=chosen.some(x=>x.id===i);b.onclick=()=>{chosen.push({word:w,id:i});draw();};bank.appendChild(b);});}
+ q.dataset.check='';q._draw=draw;q._chosen=()=>chosen;q._parts=parts;draw();
+ const check=document.createElement('button');check.className='mainbtn';check.textContent='Проверить предложение';check.onclick=()=>{const built=chosen.map(x=>x.word).join(' ');const ok=built===q.dataset.words;q.querySelector('.feedback').textContent=ok?'Верно!':`Пока не получилось. Твой вариант: ${built||'—'}`;q.querySelector('.feedback').className='feedback '+(ok?'good':'bad');};q.appendChild(check);
+ const reset=document.createElement('button');reset.className='secondary';reset.textContent='Сбросить';reset.onclick=()=>{chosen=[];draw();q.querySelector('.feedback').textContent='';};q.appendChild(reset);
+});
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function initLetters(){
+ document.querySelectorAll('#letters .q').forEach(q=>{
+  const word=q.dataset.word;let selected=[];
+  const answer=q.querySelector('.answerline'),grid=q.querySelector('.letter-grid'),fb=q.querySelector('.feedback');
+  function draw(){answer.textContent=selected.map(x=>x.letter).join('');grid.innerHTML='';tiles.forEach((x,i)=>{const b=document.createElement('button');b.className='letter';b.textContent=x.letter;b.disabled=selected.some(y=>y.id===x.id);b.onclick=()=>{selected.push(x);draw();};grid.appendChild(b);});}
+  const tiles=shuffle([...word].map((letter,id)=>({letter,id})));
+  q._reset=()=>{selected=[];fb.textContent='';draw();};q._check=()=>{const val=selected.map(x=>x.letter).join('');const ok=val===word;fb.textContent=ok?`Верно! ${word} — ${q.dataset.meaning}.`:'Пока неверно. Попробуй переставить буквы.';fb.className='feedback '+(ok?'good':'bad');return ok;};draw();
+  const check=document.createElement('button');check.className='mainbtn';check.textContent='Проверить слово';check.onclick=q._check;q.appendChild(check);
+  const undo=document.createElement('button');undo.className='secondary';undo.textContent='Убрать последнюю букву';undo.onclick=()=>{selected.pop();fb.textContent='';draw();};q.appendChild(undo);
+ });
+}
+initLetters();
+function resetLetters(){document.querySelectorAll('#letters .q').forEach(q=>q._reset());document.getElementById('letterResult').textContent='';}
+</script>
+</main>
+</body>
+</html>
