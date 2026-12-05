@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advent – Tag 5: Der Weihnachtsbaum</title>
+<style>
+:root{--green:#245b43;--ink:#28352e}
+*{box-sizing:border-box}
+body{margin:0;background:#f3eee3;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:850px;margin:auto;padding:22px 15px 40px}
+header{background:linear-gradient(135deg,#174b38,#2d7050);color:#fff;border-radius:20px;padding:24px 20px;text-align:center}
+header .tag{font-size:13px;letter-spacing:3px;color:#f4d99b;font-weight:700}
+h1{font-size:clamp(25px,5vw,36px);margin:5px 0}
+header p{margin:0;color:#e8f0e9}
+section{background:white;border-radius:17px;padding:20px;margin-top:18px;box-shadow:0 3px 14px #493b2510}
+h2{font-size:20px;color:var(--green);margin:0 0 7px}
+.instruction{color:#5d685f;margin:0 0 15px}
+.task{padding:13px 0;border-top:1px solid #eee8dc}
+.task:first-child{border-top:0}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.word{border:1px solid #b9c9bd;background:#f4f8f3;border-radius:10px;padding:8px 11px;cursor:pointer;font:inherit;color:var(--ink)}
+.word:focus,.word:hover{outline:2px solid #d5a64b}
+.answer{min-height:45px;border:2px dashed #c9d4ca;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.answer .word{background:#e8f0e7}
+.muted{color:#879188;font-size:13px}
+.action{border:0;background:var(--green);color:white;border-radius:10px;padding:9px 15px;font:inherit;cursor:pointer;margin:8px 6px 0 0}
+.secondary{background:#e9eee9;color:var(--green)}
+.feedback{font-weight:650;margin-top:8px;min-height:24px}
+.crossword-wrap{overflow-x:auto;padding:6px 0}
+.grid{display:grid;grid-template-columns:repeat(8,42px);grid-template-rows:repeat(5,42px);gap:3px;width:max-content;margin:10px auto}
+.cell{width:42px;height:42px;border:1px solid #9aab9e;border-radius:5px;text-align:center;text-transform:uppercase;font-size:20px;font-weight:700;min-width:0;background:#fff;color:var(--ink)}
+.cell.black{background:#315c45;border-color:#315c45}
+.square{position:relative;width:42px;height:42px}
+.square .cell{display:block;width:42px;height:42px}
+.square .num{position:absolute;top:1px;left:3px;font-size:10px;line-height:1;color:#52675a;z-index:2;pointer-events:none}
+.clues{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+.clue{font-size:14px}.clue b{color:var(--green)}
+.quiz{display:grid;gap:10px}
+.statement{background:#f8f7f1;border-radius:11px;padding:12px}
+.choice{border:1px solid #c8d2c8;border-radius:9px;background:#fff;padding:6px 12px;margin:7px 6px 0 0;cursor:pointer;color:var(--ink);font:inherit}
+.choice.chosen{background:#e8f0e7;border-color:var(--green)}
+footer{text-align:center;color:#718075;font-size:13px;margin:20px}
+@media(max-width:420px){.cell,.square,.square .cell{width:37px;height:37px}.grid{grid-template-columns:repeat(8,37px);grid-template-rows:repeat(5,37px)}}
+</style>
+</head>
+<body><main>
+<header><div class="tag">DEUTSCH IM ADVENT</div><h1>🎄 Tag 5 – Der Weihnachtsbaum</h1><p>Wörter ordnen, rätseln und entdecken</p></header>
+
+<section>
+<h2>1. Satzbau: Ordne die Wörter!</h2>
+<p class="instruction">Нажимай на слова по порядку, чтобы составить правильное предложение. Если ошибся, нажми на слово в ответе, чтобы вернуть его.</p>
+<div id="ordering">
+ <div class="task"><b>1. Предложение</b><div class="words" id="bank0">
+  <button class="word">Weihnachtsbaum</button><button class="word">Wir</button><button class="word">den</button><button class="word">schmücken</button><button class="word">.</button>
+ </div><div class="answer" id="answer0"><span class="muted">Твой вариант появится здесь</span></div></div>
+ <div class="task"><b>2. Предложение</b><div class="words" id="bank1">
+  <button class="word">Kugeln</button><button class="word">Am</button><button class="word">bunte</button><button class="word">hängen</button><button class="word">Baum</button><button class="word">.</button>
+ </div><div class="answer" id="answer1"><span class="muted">Твой вариант появится здесь</span></div></div>
+ <div class="task"><b>3. Предложение</b><div class="words" id="bank2">
+  <button class="word">Stern</button><button class="word">Oben</button><button class="word">ist</button><button class="word">dem</button><button class="word">Baum</button><button class="word">ein</button><button class="word">auf</button><button class="word">.</button>
+ </div><div class="answer" id="answer2"><span class="muted">Твой вариант появится здесь</span></div></div>
+</div>
+<button class="action" id="checkOrder">Проверить все предложения</button><button class="action secondary" id="resetOrder">Начать заново</button>
+<div class="feedback" id="orderFeedback" aria-live="polite"></div>
+</section>
+
+<section>
+<h2>2. Mini-Kreuzworträtsel</h2>
+<p class="instruction">Впиши три слова по подсказкам. Все слова связаны с Рождеством.</p>
+<div class="crossword-wrap"><div class="grid" id="crossword">
+ <span class="cell black"></span><span class="cell black"></span><span class="cell black"></span><div class="square"><span class="num">1</span><input class="cell" id="c03" maxlength="1" aria-label="Stern, буква 1"></div><span class="cell black"></span><span class="cell black"></span><span class="cell black"></span><span class="cell black"></span>
+ <span class="cell black"></span><span class="cell black"></span><span class="cell black"></span><input class="cell" id="c13" maxlength="1" aria-label="Stern, буква 2"><span class="cell black"></span><span class="cell black"></span><span class="cell black"></span><span class="cell black"></span>
+ <span class="cell black"></span><span class="cell black"></span><span class="cell black"></span><div class="square"><span class="num">2</span><input class="cell" id="c23" maxlength="1" aria-label="Engel, буква 1"></div><input class="cell" id="c24" maxlength="1" aria-label="Engel, буква 2"><input class="cell" id="c25" maxlength="1" aria-label="Engel, буква 3"><input class="cell" id="c26" maxlength="1" aria-label="Engel, буква 4"><input class="cell" id="c27" maxlength="1" aria-label="Engel, буква 5">
+ <span class="cell black"></span><div class="square"><span class="num">3</span><input class="cell" id="c31" maxlength="1" aria-label="Kerze, буква 1"></div><input class="cell" id="c32" maxlength="1" aria-label="Kerze, буква 2"><input class="cell" id="c33" maxlength="1" aria-label="Kerze, буква 3"><input class="cell" id="c34" maxlength="1" aria-label="Kerze, буква 4"><input class="cell" id="c35" maxlength="1" aria-label="Kerze, буква 5"><span class="cell black"></span><span class="cell black"></span>
+ <span class="cell black"></span><span class="cell black"></span><span class="cell black"></span><input class="cell" id="c43" maxlength="1" aria-label="Stern, буква 5"><span class="cell black"></span><span class="cell black"></span><span class="cell black"></span><span class="cell black"></span>
+</div></div>
+<div class="clues">
+ <div class="clue"><b>1. Senkrecht:</b> Er leuchtet am Himmel und auf dem Weihnachtsbaum. (5 Buchstaben)</div>
+ <div class="clue"><b>2. Waagerecht:</b> Ein Wesen mit Flügeln. (5 Buchstaben)</div>
+ <div class="clue"><b>3. Waagerecht:</b> Sie leuchtet auf dem Weihnachtsbaum. (5 Buchstaben)</div>
+</div>
+<button class="action" id="checkCrossword">Проверить кроссворд</button><button class="action secondary" id="clearCrossword">Очистить</button>
+<div class="feedback" id="crossFeedback" aria-live="polite"></div>
+</section>
+
+<section>
+<h2>3. Richtig oder falsch?</h2>
+<p class="instruction">Прочитай предложения и выбери: richtig или falsch.</p>
+<div class="quiz" id="quiz">
+ <div class="statement" data-correct="true"><b>1. Ein Weihnachtsbaum ist oft grün.</b><br><button class="choice" data-value="true">Richtig</button><button class="choice" data-value="false">Falsch</button></div>
+ <div class="statement" data-correct="false"><b>2. Am Weihnachtsbaum hängen normalerweise Schuhe.</b><br><button class="choice" data-value="true">Richtig</button><button class="choice" data-value="false">Falsch</button></div>
+ <div class="statement" data-correct="true"><b>3. Viele Menschen schmücken den Weihnachtsbaum mit Kugeln und Lichtern.</b><br><button class="choice" data-value="true">Richtig</button><button class="choice" data-value="false">Falsch</button></div>
+ <div class="statement" data-correct="false"><b>4. Ein Stern hängt oft ganz unten am Weihnachtsbaum.</b><br><button class="choice" data-value="true">Richtig</button><button class="choice" data-value="false">Falsch</button></div>
+</div>
+<button class="action" id="checkQuiz">Проверить ответы</button>
+<div class="feedback" id="quizFeedback" aria-live="polite"></div>
+</section>
+<footer>Frohe Adventszeit! ✨</footer>
+</main>
+<script>
+const correct=[["Wir","schmücken","den","Weihnachtsbaum","."],["Am","Baum","hängen","bunte","Kugeln","."],["Oben","auf","dem","Baum","ist","ein","Stern","."]];
+function refreshSentence(i){
+ const bank=document.getElementById("bank"+i), answer=document.getElementById("answer"+i);
+ if(!answer.querySelector("button")) answer.innerHTML='<span class="muted">Твой вариант появится здесь</span>';
+}
+document.querySelectorAll("#ordering .task").forEach((task,i)=>{
+ const bank=task.querySelector(".words"), answer=task.querySelector(".answer");
+ bank.querySelectorAll(".word").forEach(btn=>btn.addEventListener("click",()=>{
+  answer.querySelector(".muted")?.remove(); answer.appendChild(btn);
+ }));
+ answer.addEventListener("click",e=>{
+  if(e.target.classList.contains("word")) bank.appendChild(e.target);
+  if(!answer.querySelector(".word")) answer.innerHTML='<span class="muted">Твой вариант появится здесь</span>';
+ });
+});
+document.getElementById("checkOrder").addEventListener("click",()=>{
+ let count=0;
+ correct.forEach((arr,i)=>{
+  const got=[...document.getElementById("answer"+i).querySelectorAll(".word")].map(x=>x.textContent);
+  if(got.join("|")===arr.join("|"))count++;
+ });
+ document.getElementById("orderFeedback").textContent=count===3?"Alle drei Sätze sind richtig!":`Правильно: ${count} из 3. Попробуй ещё раз.`;
+});
+document.getElementById("resetOrder").addEventListener("click",()=>{
+ document.querySelectorAll("#ordering .task").forEach(task=>{
+  const bank=task.querySelector(".words"), answer=task.querySelector(".answer");
+  [...answer.querySelectorAll(".word")].forEach(btn=>bank.appendChild(btn));
+  answer.innerHTML='<span class="muted">Твой вариант появится здесь</span>';
+ });
+ document.getElementById("orderFeedback").textContent="";
+});
+const solution={c03:"S",c13:"T",c23:"E",c33:"R",c43:"N",c24:"N",c25:"G",c26:"E",c27:"L",c31:"K",c32:"E",c34:"Z",c35:"E"};
+document.querySelectorAll("#crossword input").forEach(el=>el.addEventListener("input",()=>el.value=el.value.toUpperCase().slice(0,1)));
+document.getElementById("checkCrossword").addEventListener("click",()=>{
+ let n=0;Object.entries(solution).forEach(([id,v])=>{if(document.getElementById(id).value.toUpperCase()===v)n++});
+ document.getElementById("crossFeedback").textContent=n===13?"Richtig! Das Kreuzworträtsel ist gelöst.":`Правильно ${n} из 13 букв. Проверь подсказки.`;
+});
+document.getElementById("clearCrossword").addEventListener("click",()=>{
+ document.querySelectorAll("#crossword input").forEach(el=>el.value="");
+ document.getElementById("crossFeedback").textContent="";
+});
+document.querySelectorAll(".statement").forEach(d=>{
+ d.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",()=>{
+  d.dataset.answer=btn.dataset.value;
+  d.querySelectorAll(".choice").forEach(b=>b.classList.remove("chosen"));
+  btn.classList.add("chosen");
+ }));
+});
+document.getElementById("checkQuiz").addEventListener("click",()=>{
+ let n=0,answered=0;
+ document.querySelectorAll(".statement").forEach(d=>{
+  if(d.dataset.answer!==undefined){answered++;if(d.dataset.answer===d.dataset.correct)n++}
+ });
+ document.getElementById("quizFeedback").textContent=`Правильно: ${n} из 4. Отвечено: ${answered} из 4.`;
+});
+</script>
+</body></html>
