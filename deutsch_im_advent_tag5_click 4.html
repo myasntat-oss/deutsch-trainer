@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch im Advent – Tag 5</title>
+<style>
+:root{--green:#246348;--dark:#193f31;--red:#a83c36;--gold:#e8bd59;--cream:#fffaf0;--line:#eadfc9}
+*{box-sizing:border-box}body{margin:0;background:#f4efe4;color:#26382f;font:17px/1.5 Arial,sans-serif}
+main{max-width:850px;margin:auto;padding:14px}
+header{background:linear-gradient(130deg,#174a39,#34795b 70%,#a43d36);color:white;border-radius:22px;padding:25px 20px;position:relative;overflow:hidden}
+header:after{content:"❄  ✦  ❄";position:absolute;right:15px;top:15px;color:#ffe9b0;font-size:25px}
+.kicker{font-size:13px;letter-spacing:2px;color:#ffe4a0;font-weight:bold}
+h1{font: bold clamp(30px,7vw,48px)/1.1 Georgia,serif;margin:8px 0}
+header p{max-width:560px;margin:10px 0 0}
+section{background:#fffdf8;border:1px solid var(--line);border-radius:20px;padding:19px;margin:16px 0;box-shadow:0 5px 16px #40321b0a}
+h2{font: bold 25px Georgia,serif;color:var(--green);margin:0 0 8px}
+.small{color:#69766e;font-size:15px}
+.scene{display:flex;align-items:center;gap:15px;background:#edf5ee;border-radius:15px;padding:12px;margin:12px 0}
+.tree{font-size:62px;line-height:1}
+.task{border-top:1px dashed #ded2bd;padding:14px 0}
+.task:first-of-type{border-top:0}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
+.chip{background:#fff0c8;border:1px solid #dfc27e;border-radius:20px;padding:6px 10px;font-weight:bold}
+.tap-word{font:inherit;font-size:16px;color:#17231c;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tap-word:active{transform:scale(.97)}
+.answer-line{min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:8px;border:2px dashed #b9c9bc;border-radius:12px;background:#fbfdf9}
+.answer-line .tap-word{background:#dcefe1;border-color:#82b795}
+.placeholder{color:#87948b;font-size:14px}
+
+.answer{width:100%;padding:11px;border:1px solid #cfc4b1;border-radius:10px;font:inherit;background:white}
+button{border:0;border-radius:30px;background:var(--green);color:white;padding:11px 17px;font-weight:bold;font-size:15px;margin:8px 6px 0 0}
+button.alt{background:#e8eee8;color:#284637}
+button.tap-word{color:#17231c !important}
+label.choice{display:block;background:#f7f5ee;padding:10px 12px;border-radius:10px;margin:7px 0}
+select{padding:7px;border:1px solid #cfc4b1;border-radius:8px;font:inherit;background:white;max-width:100%}
+.vrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #eee6d9}
+.vrow strong{min-width:170px}
+.feedback{font-weight:bold;min-height:25px;margin-top:8px}.good{color:#20764c}.bad{color:#a83232}
+.cross{display:grid;grid-template-columns:repeat(7, min(10vw,38px));grid-template-rows:repeat(5,min(10vw,38px));gap:3px;justify-content:center;margin:15px auto}
+.cell{width:min(10vw,38px);height:min(10vw,38px);background:#fff;border:1px solid #b9c9bc;position:relative}
+.cell.black{background:#244c3a;border-color:#244c3a}
+.cell input{width:100%;height:100%;border:0;background:transparent;text-align:center;text-transform:uppercase;font-size:18px;font-weight:bold;padding:0}
+.cell small{position:absolute;top:0;left:2px;font-size:9px;color:#9a7744;pointer-events:none}
+footer{text-align:center;color:#69766e;padding:15px}
+@media(min-width:600px){main{padding:22px}.cross{grid-template-columns:repeat(7,38px);grid-template-rows:repeat(5,38px)}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="kicker">DEUTSCH IM ADVENT</div>
+<h1>Der Weihnachtsbaum</h1>
+<div class="kicker">TAG 5 · A1</div>
+<p>Потренируй порядок слов, повтори рождественские слова и разгадай маленький кроссворд.</p>
+</header>
+
+<section>
+<h2>🎄 Немного рождественского настроения</h2>
+<div class="scene"><div class="tree">🎄</div><div><b>Der Weihnachtsbaum</b><br>Рождественская ёлка. В Германии её украшают шарами, свечами, гирляндами и другими украшениями.</div></div>
+<p class="small">Помни: в обычном немецком повествовательном предложении спрягаемый глагол стоит на втором месте.</p>
+</section>
+
+<section>
+<h2>1. 🧩 Собери предложение</h2>
+<p class="small">Нажимай на слова по очереди — они будут появляться в строке предложения. Чтобы убрать слово, нажми на него ещё раз.</p>
+<div class="task" data-task="1"><b>1.</b><div class="chips word-bank" aria-label="Слова для предложения 1"><button type="button" class="chip tap-word" data-word="den Weihnachtsbaum" aria-label="Добавить слово den Weihnachtsbaum">den Weihnachtsbaum</button><button type="button" class="chip tap-word" data-word="Heute" aria-label="Добавить слово Heute">Heute</button><button type="button" class="chip tap-word" data-word="ich" aria-label="Добавить слово ich">ich</button><button type="button" class="chip tap-word" data-word="schmücke" aria-label="Добавить слово schmücke">schmücke</button></div><div class="answer-line" id="r1" aria-live="polite"><span class="placeholder">Нажимай на слова по порядку</span></div></div>
+<div class="task" data-task="2"><b>2.</b><div class="chips word-bank" aria-label="Слова для предложения 2"><button type="button" class="chip tap-word" data-word="die Geschenke" aria-label="Добавить слово die Geschenke">die Geschenke</button><button type="button" class="chip tap-word" data-word="Am Abend" aria-label="Добавить слово Am Abend">Am Abend</button><button type="button" class="chip tap-word" data-word="wir" aria-label="Добавить слово wir">wir</button><button type="button" class="chip tap-word" data-word="öffnen" aria-label="Добавить слово öffnen">öffnen</button></div><div class="answer-line" id="r2" aria-live="polite"><span class="placeholder">Нажимай на слова по порядку</span></div></div>
+<div class="task" data-task="3"><b>3.</b><div class="chips word-bank" aria-label="Слова для предложения 3"><button type="button" class="chip tap-word" data-word="morgen" aria-label="Добавить слово morgen">morgen</button><button type="button" class="chip tap-word" data-word="Meine Mutter" aria-label="Добавить слово Meine Mutter">Meine Mutter</button><button type="button" class="chip tap-word" data-word="Plätzchen" aria-label="Добавить слово Plätzchen">Plätzchen</button><button type="button" class="chip tap-word" data-word="backt" aria-label="Добавить слово backt">backt</button></div><div class="answer-line" id="r3" aria-live="polite"><span class="placeholder">Нажимай на слова по порядку</span></div></div>
+<div class="task" data-task="4"><b>4.</b><div class="chips word-bank" aria-label="Слова для предложения 4"><button type="button" class="chip tap-word" data-word="Kerzen" aria-label="Добавить слово Kerzen">Kerzen</button><button type="button" class="chip tap-word" data-word="Heute" aria-label="Добавить слово Heute">Heute</button><button type="button" class="chip tap-word" data-word="kauft" aria-label="Добавить слово kauft">kauft</button><button type="button" class="chip tap-word" data-word="mein Bruder" aria-label="Добавить слово mein Bruder">mein Bruder</button></div><div class="answer-line" id="r4" aria-live="polite"><span class="placeholder">Нажимай на слова по порядку</span></div></div>
+<div class="task" data-task="5"><b>5.</b><div class="chips word-bank" aria-label="Слова для предложения 5"><button type="button" class="chip tap-word" data-word="ein Weihnachtsbaum" aria-label="Добавить слово ein Weihnachtsbaum">ein Weihnachtsbaum</button><button type="button" class="chip tap-word" data-word="Im Wohnzimmer" aria-label="Добавить слово Im Wohnzimmer">Im Wohnzimmer</button><button type="button" class="chip tap-word" data-word="steht" aria-label="Добавить слово steht">steht</button></div><div class="answer-line" id="r5" aria-live="polite"><span class="placeholder">Нажимай на слова по порядку</span></div></div>
+<button type="button" onclick="checkReorder()">Проверить ответы</button><button type="button" class="alt" onclick="resetReorder()">Очистить</button>
+<div class="feedback" id="rf"></div>
+</section>
+
+<section>
+<h2>2. ✅ Верно или неверно?</h2>
+<p class="small">Отметь, правильно ли построено предложение.</p>
+<div id="tf">
+<label class="choice">1. Heute ich schmücke den Weihnachtsbaum.<br><input type="radio" name="t1" value="y"> Верно <input type="radio" name="t1" value="n"> Неверно</label>
+<label class="choice">2. Am Abend öffnen wir die Geschenke.<br><input type="radio" name="t2" value="y"> Верно <input type="radio" name="t2" value="n"> Неверно</label>
+<label class="choice">3. Morgen backt mein Vater Plätzchen.<br><input type="radio" name="t3" value="y"> Верно <input type="radio" name="t3" value="n"> Неверно</label>
+<label class="choice">4. Meine Schwester kauft heute Geschenke.<br><input type="radio" name="t4" value="y"> Верно <input type="radio" name="t4" value="n"> Неверно</label>
+<label class="choice">5. Heute mein Bruder kauft Kerzen.<br><input type="radio" name="t5" value="y"> Верно <input type="radio" name="t5" value="n"> Неверно</label>
+</div>
+<button onclick="checkTF()">Проверить</button><div class="feedback" id="tfb"></div>
+</section>
+
+<section>
+<h2>3. 📖 Что это значит?</h2>
+<p class="small">Выбери русский перевод немецкого слова.</p>
+<div class="vrow"><strong>der Weihnachtsbaum</strong><select id="v1"><option value="">Выбери перевод</option><option>подарок</option><option>рождественская ёлка</option><option>свеча</option></select></div>
+<div class="vrow"><strong>schmücken</strong><select id="v2"><option value="">Выбери перевод</option><option>покупать</option><option>украшать</option><option>открывать</option></select></div>
+<div class="vrow"><strong>die Weihnachtskugel</strong><select id="v3"><option value="">Выбери перевод</option><option>ёлочный шар</option><option>снежинка</option><option>свеча</option></select></div>
+<div class="vrow"><strong>die Kerze</strong><select id="v4"><option value="">Выбери перевод</option><option>свеча</option><option>подарок</option><option>ёлка</option></select></div>
+<div class="vrow"><strong>das Geschenk</strong><select id="v5"><option value="">Выбери перевод</option><option>подарок</option><option>орех</option><option>колокольчик</option></select></div>
+<div class="vrow"><strong>der Heiligabend</strong><select id="v6"><option value="">Выбери перевод</option><option>Рождество</option><option>сочельник</option><option>Новый год</option></select></div>
+<button onclick="checkVocab()">Проверить</button><div class="feedback" id="vf"></div>
+</section>
+
+<section>
+<h2>4. 🔎 Маленький кроссворд</h2>
+<p class="small">Впиши немецкие слова. Каждая клетка — одна буква.</p>
+<div class="cross" id="cross">
+<!-- row 1 -->
+<div class="cell black"></div><div class="cell black"></div><div class="cell"><small>2</small><input maxlength="1" data-a="K"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div>
+<!-- row 2 -->
+<div class="cell black"></div><div class="cell black"></div><div class="cell"><input maxlength="1" data-a="E"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div>
+<!-- row 3 -->
+<div class="cell"><small>1</small><input maxlength="1" data-a="S"></div><div class="cell"><input maxlength="1" data-a="T"></div><div class="cell"><input maxlength="1" data-a="E"></div><div class="cell"><input maxlength="1" data-a="R"></div><div class="cell"><input maxlength="1" data-a="N"></div><div class="cell black"></div><div class="cell black"></div>
+<!-- row 4 -->
+<div class="cell black"></div><div class="cell black"></div><div class="cell"><input maxlength="1" data-a="Z"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div>
+<!-- row 5 -->
+<div class="cell black"></div><div class="cell black"></div><div class="cell"><small>3</small><input maxlength="1" data-a="E"></div><div class="cell"><input maxlength="1" data-a="N"></div><div class="cell"><input maxlength="1" data-a="G"></div><div class="cell"><input maxlength="1" data-a="E"></div><div class="cell"><input maxlength="1" data-a="L"></div>
+</div>
+<p><b>По горизонтали:</b><br>1. Звезда (5 букв).<br>3. Ангел (5 букв).</p>
+<p><b>По вертикали:</b><br>2. Свеча (5 букв).</p>
+<button onclick="checkCross()">Проверить кроссворд</button><button class="alt" onclick="clearCross()">Очистить</button><div class="feedback" id="cf"></div>
+</section>
+<footer>Viel Erfolg! 🎄</footer>
+</main>
+<script>
+
+function norm(s){return s.toLowerCase().replace(/[.!?]/g,'').replace(/\s+/g,' ').trim()}
+const reorder=["Heute schmücke ich den Weihnachtsbaum","Am Abend öffnen wir die Geschenke","Meine Mutter backt morgen Plätzchen","Heute kauft mein Bruder Kerzen","Im Wohnzimmer steht ein Weihnachtsbaum"];
+
+function updateAnswerLine(task){
+  const line=task.querySelector('.answer-line');
+  const selected=[...line.querySelectorAll('.tap-word')];
+  if(selected.length===0){
+    line.innerHTML='<span class="placeholder">Нажимай на слова по порядку</span>';
+  }
+}
+document.addEventListener('click',function(e){
+  const word=e.target.closest('.tap-word');
+  if(!word)return;
+  const task=word.closest('[data-task]');
+  if(!task)return;
+  const bank=task.querySelector('.word-bank');
+  const line=task.querySelector('.answer-line');
+  if(word.parentElement===bank){
+    const placeholder=line.querySelector('.placeholder');
+    if(placeholder)placeholder.remove();
+    line.appendChild(word);
+  }else if(word.parentElement===line){
+    bank.appendChild(word);
+    updateAnswerLine(task);
+  }
+});
+function checkReorder(){
+  let n=0;
+  document.querySelectorAll('[data-task]').forEach((task,i)=>{
+    const answer=[...task.querySelectorAll('.answer-line .tap-word')].map(x=>x.dataset.word).join(' ');
+    if(norm(answer)===norm(reorder[i]))n++;
+  });
+  msg('rf',`Правильно: ${n} из 5.`,n===5);
+}
+function resetReorder(){
+  document.querySelectorAll('[data-task]').forEach(task=>{
+    const bank=task.querySelector('.word-bank');
+    const line=task.querySelector('.answer-line');
+    [...line.querySelectorAll('.tap-word')].forEach(w=>bank.appendChild(w));
+    updateAnswerLine(task);
+  });
+  document.getElementById('rf').textContent='';
+}
+const tf=[false,true,true,true,false];
+function checkTF(){let n=0,done=0;tf.forEach((a,i)=>{let x=document.querySelector(`input[name=t${i+1}]:checked`);if(x){done++;if((x.value==='y')===a)n++}});msg('tfb',`Правильно: ${n} из 5. Отвечено: ${done} из 5.`,n===5)}
+const vocab=["рождественская ёлка","украшать","ёлочный шар","свеча","подарок","сочельник"];
+function checkVocab(){let n=0,done=0;vocab.forEach((a,i)=>{let x=document.getElementById('v'+(i+1)).value;if(x){done++;if(x===a)n++}});msg('vf',`Правильно: ${n} из 6. Отвечено: ${done} из 6.`,n===6)}
+function checkCross(){let a=[...document.querySelectorAll('#cross input')],n=0;a.forEach(x=>{if(x.value.toUpperCase()===x.dataset.a)n++});msg('cf',`Правильно заполнено букв: ${n} из ${a.length}.`,n===a.length)}
+function clearCross(){document.querySelectorAll('#cross input').forEach(x=>x.value='');document.getElementById('cf').textContent=''}
+function msg(id,t,ok){let e=document.getElementById(id);e.textContent=t;e.className='feedback '+(ok?'good':'bad')}
+</script>
+</body></html>
