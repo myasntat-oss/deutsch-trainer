@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch im Advent – Tag 6</title>
+<style>
+:root{--red:#a52d2d;--green:#24583e;--cream:#fffaf0;--gold:#d9a441;--ink:#29352d}
+*{box-sizing:border-box}
+body{margin:0;background:#f2eee5;color:var(--ink);font-family:Arial,sans-serif;line-height:1.5}
+header{background:linear-gradient(135deg,#173e35,#285d49);color:white;padding:22px 16px 26px;text-align:center}
+header h1{font-family:Georgia,serif;font-size:clamp(27px,6vw,42px);margin:8px 0}
+header p{margin:4px 0}
+.wrap{max-width:850px;margin:auto;padding:14px}
+.hero{background:var(--cream);border-radius:18px;padding:14px;margin:16px 0;box-shadow:0 3px 12px #00000012}
+.artrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.art{background:#fff;border:1px solid #eadfc9;border-radius:14px;padding:8px;text-align:center}
+.art svg{width:100%;height:115px;display:block}
+.art b{display:block;color:var(--green);font-size:14px}
+h2{font-family:Georgia,serif;color:var(--green);font-size:23px;margin:0 0 8px}
+h3{color:var(--red);margin:0 0 8px;font-size:19px}
+.task{background:white;border-radius:16px;padding:16px;margin:15px 0;box-shadow:0 3px 12px #0000000c;border:1px solid #eadfc9}
+.task p{margin:8px 0}
+.note{background:#f8f0dc;border-left:4px solid var(--gold);padding:10px 12px;border-radius:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.word{border:1px solid #173e35;background:#24583e;color:#ffffff;border-radius:9px;padding:9px 12px;cursor:pointer;font-size:16px;font-weight:700;min-width:40px}
+.word.selected{background:#173e35;color:#ffffff;border-color:#173e35}
+.sentence{background:#f8f7f2;border-radius:10px;padding:10px;margin:10px 0}
+.slots{display:flex;flex-wrap:wrap;gap:6px;min-height:38px;margin-top:8px}
+.slot{background:#e8f0e9;color:#20382b;border:1px dashed #68816f;border-radius:8px;padding:6px 9px;min-width:42px;font-weight:700}
+button{border:0;border-radius:9px;background:var(--green);color:white;padding:10px 14px;font-size:15px;cursor:pointer;margin:5px 5px 5px 0}
+button.secondary{background:#68776c}
+button:disabled{opacity:.45;cursor:default}
+.feedback{font-weight:bold;margin-top:8px;min-height:24px}
+label.option{display:block;background:#f8f7f2;border-radius:9px;padding:9px;margin:7px 0;cursor:pointer}
+select,input[type=text]{font:inherit;padding:8px;border:1px solid #b8c5bb;border-radius:8px;max-width:100%}
+.matchrow{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eee}
+.lego-bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.lego-word{border:0;border-radius:7px 7px 10px 10px;padding:12px 14px;background:#d94b3d;color:#fff;font-weight:800;font-size:16px;box-shadow:0 5px 0 #9e3029;cursor:pointer;position:relative;margin:0 0 5px}
+.lego-word:nth-child(4n+2){background:#2876b8;box-shadow:0 5px 0 #18517f}
+.lego-word:nth-child(4n+3){background:#e2ad35;color:#3b3018;box-shadow:0 5px 0 #ad7c19}
+.lego-word:nth-child(4n){background:#39845a;box-shadow:0 5px 0 #24583e}
+.lego-word:disabled{opacity:.3;box-shadow:none}
+.lego-slots{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:10px;background:#f4f0e5;border:2px dashed #c9bda5;border-radius:10px}
+.lego-slots .lego-word{margin-bottom:5px}
+.emoji-card{font-size:28px;background:#fff8e9;border-radius:12px;padding:9px;text-align:center;letter-spacing:3px}
+.small{font-size:13px;color:#5f6b61}
+footer{text-align:center;padding:18px;color:#526055}
+@media(max-width:560px){.artrow{grid-template-columns:1fr 1fr}.art:last-child{grid-column:span 2}.matchrow{grid-template-columns:1fr}.task{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div style="font-size:34px">🎅 🎄 🔔</div>
+  <p>DEUTSCH IM ADVENT</p>
+  <h1>Tag 6 – Nikolaus & Co.</h1>
+  <p>Fünf kleine Übungen · A1</p>
+</header>
+<main class="wrap">
+<section class="hero">
+  <h2>Wer ist wer?</h2>
+  <div class="artrow">
+    <div class="art">
+      <svg viewBox="0 0 150 120" role="img" aria-label="Nikolaus"><rect x="48" y="46" width="54" height="65" rx="14" fill="#b83232"/><circle cx="75" cy="37" r="25" fill="#f1c7a2"/><path d="M51 40 Q75 76 99 40 Q94 70 75 72 Q56 68 51 40" fill="#fff"/><path d="M49 18 L101 18 L91 3 L61 3Z" fill="#b83232"/><path d="M49 18 L101 18" stroke="#fff" stroke-width="7"/><circle cx="75" cy="36" r="3" fill="#333"/><path d="M70 46 Q75 51 81 46" stroke="#8d4a3b" fill="none" stroke-width="2"/><path d="M111 49 L117 108" stroke="#9b7134" stroke-width="5"/><circle cx="117" cy="44" r="8" fill="none" stroke="#d7a63b" stroke-width="4"/></svg>
+      <b>🎅 der Nikolaus</b><span class="small">6. Dezember</span>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 150 120" role="img" aria-label="Weihnachtsmann"><circle cx="75" cy="38" r="25" fill="#efc49e"/><path d="M50 40 Q75 77 100 40 Q95 75 75 76 Q55 72 50 40" fill="#fff"/><rect x="48" y="61" width="54" height="53" rx="15" fill="#c43b35"/><path d="M49 17 Q75 -3 101 17 L96 25 L54 25Z" fill="#c43b35"/><path d="M49 24 L101 24" stroke="#fff" stroke-width="8"/><circle cx="75" cy="6" r="7" fill="#fff"/><circle cx="66" cy="36" r="3" fill="#333"/><circle cx="84" cy="36" r="3" fill="#333"/><path d="M68 48 Q75 54 83 48" stroke="#8d4a3b" fill="none" stroke-width="2"/></svg>
+      <b>🎄 der Weihnachtsmann</b><span class="small">24. Dezember</span>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 150 120" role="img" aria-label="Krampus"><path d="M48 30 Q20 0 28 2 Q52 4 61 24 M102 30 Q130 0 122 2 Q98 4 89 24" fill="#5a4538" stroke="#5a4538" stroke-width="7"/><path d="M47 29 Q75 8 103 29 L99 76 Q75 105 51 76Z" fill="#6d4b3b"/><path d="M58 48 L68 44 L64 55Z M92 48 L82 44 L86 55Z" fill="#f4d45c"/><path d="M59 69 Q75 88 91 69" stroke="#f4e4c9" stroke-width="7" fill="none"/><path d="M61 70 L67 82 L72 72 L78 83 L84 72 L90 80" fill="none" stroke="#fff" stroke-width="3"/><circle cx="42" cy="94" r="9" fill="#d9a441"/><circle cx="108" cy="94" r="9" fill="#d9a441"/><path d="M42 94 Q75 116 108 94" stroke="#d9a441" stroke-width="3" fill="none"/></svg>
+      <b>👹 der Krampus</b><span class="small">mit Hörnern</span>
+    </div>
+  </div>
+  <p class="note"><b>Merke:</b> Der Nikolaus kommt am 6. Dezember. Der Weihnachtsmann bringt die Geschenke zu Weihnachten. Der Krampus hat Hörner.</p>
+</section>
+
+<section class="task" id="task2">
+<h3>1. Was passt? – Выберите правильное слово</h3>
+<p>Выберите слово, которое подходит по смыслу.</p>
+<div class="matchrow"><b>🎅 Der Nikolaus hat einen …</b><select data-answer="Stab"><option value="">Выберите</option><option>Stab</option><option>Hörner</option><option>Maske</option></select></div>
+<div class="matchrow"><b>👹 Der Krampus hat …</b><select data-answer="Hörner"><option value="">Выберите</option><option>Bart</option><option>Hörner</option><option>Geschenke</option></select></div>
+<div class="matchrow"><b>🎁 Der Weihnachtsmann bringt …</b><select data-answer="Geschenke"><option value="">Выберите</option><option>Ruten</option><option>Geschenke</option><option>Stiefel</option></select></div>
+<div class="matchrow"><b>🎭 Der Krampus trägt eine …</b><select data-answer="Maske"><option value="">Выберите</option><option>Maske</option><option>Mitra</option><option>Kerze</option></select></div>
+<button onclick="checkSelects()">Проверить</button><button class="secondary" onclick="resetSelects()">Сначала</button><div class="feedback" id="selectFeedback"></div>
+</section>
+
+<section class="task" id="task4">
+<h3>2. Wer ist das? – Кто это?</h3>
+<p>Прочитайте подсказку и выберите персонажа.</p>
+<div class="artrow">
+<div class="art"><div style="font-size:50px">🎅</div><b>der Nikolaus</b></div>
+<div class="art"><div style="font-size:50px">🎄</div><b>der Weihnachtsmann</b></div>
+<div class="art"><div style="font-size:50px">👹</div><b>der Krampus</b></div>
+</div>
+<p>1. Er kommt am 6. Dezember. <select data-answer="Nikolaus"><option value="">Выберите</option><option>Nikolaus</option><option>Weihnachtsmann</option><option>Krampus</option></select></p>
+<p>2. Er hat Hörner. <select data-answer="Krampus"><option value="">Выберите</option><option>Nikolaus</option><option>Weihnachtsmann</option><option>Krampus</option></select></p>
+<p>3. Er bringt Geschenke zu Weihnachten. <select data-answer="Weihnachtsmann"><option value="">Выберите</option><option>Nikolaus</option><option>Weihnachtsmann</option><option>Krampus</option></select></p>
+<button onclick="checkWho()">Проверить</button><button class="secondary" onclick="resetWho()">Сначала</button><div class="feedback" id="whoFeedback"></div>
+</section>
+
+<section class="task" id="task3">
+<h3>3. Ergänze die Sätze – Вставьте слова</h3>
+<p>Используйте слова из рамки: <b>kommt · hat · bringt · trägt</b></p>
+<div class="note">Каждое слово используйте один раз.</div>
+<p>1. Der Nikolaus <input type="text" data-answer="kommt" aria-label="Ответ 1"> am 6. Dezember.</p>
+<p>2. Der Krampus <input type="text" data-answer="hat" aria-label="Ответ 2"> Hörner.</p>
+<p>3. Der Weihnachtsmann <input type="text" data-answer="bringt" aria-label="Ответ 3"> Geschenke.</p>
+<p>4. Der Nikolaus <input type="text" data-answer="trägt" aria-label="Ответ 4"> eine Mitra.</p>
+<button onclick="checkInputs()">Проверить</button><button class="secondary" onclick="resetInputs()">Сначала</button><div class="feedback" id="inputFeedback"></div>
+</section>
+
+<section class="task" id="task6">
+<h3>4. Satz-Lego – Соберите предложение как конструктор</h3>
+<p>Нажимайте на кирпичики со словами, чтобы поставить их в правильном порядке. Чтобы убрать слово, нажмите на него в собранном предложении.</p>
+<div id="legoSentences">
+  <div class="sentence lego-puzzle" data-answer="Der Nikolaus bringt Geschenke">
+    <b>1. Святой Николай приносит подарки.</b>
+    <div class="wordbank lego-bank"><button class="lego-word">Geschenke</button><button class="lego-word">Der</button><button class="lego-word">bringt</button><button class="lego-word">Nikolaus</button></div>
+    <div class="slots lego-slots"></div>
+  </div>
+  <div class="sentence lego-puzzle" data-answer="Der Krampus hat Hörner">
+    <b>2. У Крампуса есть рога.</b>
+    <div class="wordbank lego-bank"><button class="lego-word">Hörner</button><button class="lego-word">hat</button><button class="lego-word">Der</button><button class="lego-word">Krampus</button></div>
+    <div class="slots lego-slots"></div>
+  </div>
+  <div class="sentence lego-puzzle" data-answer="Der Weihnachtsmann bringt Geschenke">
+    <b>3. Рождественский дед приносит подарки.</b>
+    <div class="wordbank lego-bank"><button class="lego-word">bringt</button><button class="lego-word">Der</button><button class="lego-word">Geschenke</button><button class="lego-word">Weihnachtsmann</button></div>
+    <div class="slots lego-slots"></div>
+  </div>
+</div>
+<button onclick="checkLego()">Проверить</button><button class="secondary" onclick="resetLego()">Сначала</button>
+<div class="feedback" id="legoFeedback"></div>
+</section>
+
+<script>
+function norm(s){return s.trim().replace(/\\s+/g,' ').replace(/[.!?]+$/,'').toLowerCase()}
+document.querySelectorAll('#orderSentences .wordbank .word').forEach(btn=>btn.addEventListener('click',()=>{
+ const slots=btn.closest('.sentence').querySelector('.slots');
+ const copy=document.createElement('button');copy.className='word';copy.textContent=btn.textContent;
+ copy.addEventListener('click',()=>{btn.disabled=false;copy.remove()});
+ slots.appendChild(copy);btn.disabled=true;
+}));
+function checkOrder(){let ok=0,total=0;document.querySelectorAll('#orderSentences .sentence').forEach(s=>{total++;let got=[...s.querySelectorAll('.slots button')].map(b=>b.textContent).join(' ');if(got===s.dataset.answer)ok++});document.getElementById('orderFeedback').textContent=`Правильно: ${ok} из ${total}. ${ok===total?'Sehr gut!':'Попробуйте ещё раз.'}`}
+function resetOrder(){document.querySelectorAll('#orderSentences .sentence').forEach(s=>{s.querySelectorAll('.slots').forEach(x=>x.innerHTML='');s.querySelectorAll('.wordbank button').forEach(b=>b.disabled=false)});document.getElementById('orderFeedback').textContent=''}
+function checkSelects(){let els=[...document.querySelectorAll('#task2 select')],ok=els.filter(e=>e.value===e.dataset.answer).length;document.getElementById('selectFeedback').textContent=`Правильно: ${ok} из ${els.length}.`}
+function resetSelects(){document.querySelectorAll('#task2 select').forEach(e=>e.value='');document.getElementById('selectFeedback').textContent=''}
+function checkInputs(){let els=[...document.querySelectorAll('#task3 input')],ok=els.filter(e=>norm(e.value)===norm(e.dataset.answer)).length;document.getElementById('inputFeedback').textContent=`Правильно: ${ok} из ${els.length}.`}
+function resetInputs(){document.querySelectorAll('#task3 input').forEach(e=>e.value='');document.getElementById('inputFeedback').textContent=''}
+function checkWho(){let els=[...document.querySelectorAll('#task4 select')],ok=els.filter(e=>e.value===e.dataset.answer).length;document.getElementById('whoFeedback').textContent=`Правильно: ${ok} из ${els.length}.`}
+function resetWho(){document.querySelectorAll('#task4 select').forEach(e=>e.value='');document.getElementById('whoFeedback').textContent=''}
+function checkLetters(){let puzzles=[...document.querySelectorAll('.letter-puzzle')],ok=0;puzzles.forEach(p=>{let got=[...p.querySelectorAll('.slots button')].map(b=>b.textContent).join('');if(got===p.dataset.answer)ok++});document.getElementById('letterFeedback').textContent=`Собрано правильно: ${ok} из ${puzzles.length}.`}
+function resetLetters(){document.querySelectorAll('.letter-puzzle').forEach(p=>{p.querySelector('.slots').innerHTML='';p.querySelectorAll('.wordbank button').forEach(b=>b.disabled=false)});document.getElementById('letterFeedback').textContent=''}
+document.querySelectorAll('.letter-puzzle .wordbank .word').forEach(btn=>btn.addEventListener('click',()=>{let p=btn.closest('.letter-puzzle'),slots=p.querySelector('.slots'),copy=document.createElement('button');copy.className='word';copy.textContent=btn.textContent;copy.addEventListener('click',()=>{btn.disabled=false;copy.remove()});slots.appendChild(copy);btn.disabled=true}));
+document.querySelectorAll('.lego-puzzle .lego-bank .lego-word').forEach(btn=>btn.addEventListener('click',()=>{
+ const puzzle=btn.closest('.lego-puzzle'),slots=puzzle.querySelector('.lego-slots');
+ const copy=document.createElement('button');copy.className='lego-word';copy.textContent=btn.textContent;
+ copy.addEventListener('click',()=>{btn.disabled=false;copy.remove()});
+ slots.appendChild(copy);btn.disabled=true;
+}));
+function checkLego(){let puzzles=[...document.querySelectorAll('.lego-puzzle')],ok=0;puzzles.forEach(p=>{let got=[...p.querySelectorAll('.lego-slots button')].map(b=>b.textContent).join(' ');if(got===p.dataset.answer)ok++});document.getElementById('legoFeedback').textContent=`Правильно собрано: ${ok} из ${puzzles.length}.`}
+function resetLego(){document.querySelectorAll('.lego-puzzle').forEach(p=>{p.querySelector('.lego-slots').innerHTML='';p.querySelectorAll('.lego-bank button').forEach(b=>b.disabled=false)});document.getElementById('legoFeedback').textContent=''}
+</script>
+</body></html>
