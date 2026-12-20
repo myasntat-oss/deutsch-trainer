@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag 20 – Sätze am Weihnachtsbaum</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:linear-gradient(#e3f1fb,#f8fbff 60%,#e7f2e9);font:16px Arial,sans-serif;color:#173b2b}
+main{max-width:720px;margin:auto}
+h1{text-align:center;color:#145437;font-size:27px;margin:10px 0}
+.intro{text-align:center;line-height:1.45}
+.task{background:#fff;border:1px solid #d5e5d8;border-radius:16px;padding:15px;margin:18px 0;box-shadow:0 3px 12px #244b3020}
+.tree{width:min(100%,340px);margin:12px auto;padding:10px 12px 16px;border-radius:20px;background:#d9eedf}
+.star{text-align:center;color:#e5b943;font-size:30px}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px auto;max-width:285px}
+.tile{border:2px solid #fff2cc;border-radius:20px;padding:9px 12px;background:#b94440;color:white;font-weight:bold;font-size:16px}
+.tile:nth-child(3n+2){background:#e5bd4e;color:#44350c}
+.tile:nth-child(3n){background:#eaf4ff;color:#174d76}
+.tile:disabled{opacity:.3}
+.trunk{width:55px;height:24px;background:#80512f;margin:auto}
+.answer{min-height:48px;padding:8px;border:2px dashed #9abda5;border-radius:10px;display:flex;flex-wrap:wrap;gap:6px;background:#fbfff9}
+.chosen{border:1px solid #9abda5;border-radius:18px;background:#e5f2e8;padding:8px 10px;color:#174b32;font-weight:bold}
+.actions button{margin:9px 6px 0 0;padding:10px 14px;border:0;border-radius:10px;background:#176b45;color:white;font-weight:bold;font-size:15px}
+.actions .reset{background:#687d72}
+.feedback{min-height:24px;font-weight:bold;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>🎄 Sätze am Weihnachtsbaum</h1>
+<p class="intro">Собери предложения: нажимай на игрушки со словами в правильном порядке.</p>
+
+<section class="task" data-answer="Die Mutter liest eine Weihnachtsgeschichte vor.">
+<b>1. Мама читает рождественскую историю вслух.</b>
+<div class="tree"><div class="star">★</div>
+<div class="tiles">
+<button class="tile">vor.</button><button class="tile">Mutter</button><button class="tile">eine</button>
+<button class="tile">Die</button><button class="tile">Weihnachtsgeschichte</button><button class="tile">liest</button>
+</div><div class="trunk"></div></div>
+<b>Твоё предложение:</b><div class="answer"></div>
+<div class="actions"><button class="check">Проверить</button><button class="reset">Сбросить</button></div><div class="feedback" aria-live="polite"></div>
+</section>
+
+<section class="task" data-answer="Die Kinder hören eine spannende Geschichte.">
+<b>2. Дети слушают захватывающую историю.</b>
+<div class="tree"><div class="star">★</div>
+<div class="tiles">
+<button class="tile">Geschichte.</button><button class="tile">hören</button><button class="tile">Die</button>
+<button class="tile">spannende</button><button class="tile">Kinder</button><button class="tile">eine</button>
+</div><div class="trunk"></div></div>
+<b>Твоё предложение:</b><div class="answer"></div>
+<div class="actions"><button class="check">Проверить</button><button class="reset">Сбросить</button></div><div class="feedback" aria-live="polite"></div>
+</section>
+
+<section class="task" data-answer="Wir lesen am Abend ein Märchen.">
+<b>3. Вечером мы читаем сказку.</b>
+<div class="tree"><div class="star">★</div>
+<div class="tiles">
+<button class="tile">Märchen.</button><button class="tile">am</button><button class="tile">Wir</button>
+<button class="tile">ein</button><button class="tile">Abend</button><button class="tile">lesen</button>
+</div><div class="trunk"></div></div>
+<b>Твоё предложение:</b><div class="answer"></div>
+<div class="actions"><button class="check">Проверить</button><button class="reset">Сбросить</button></div><div class="feedback" aria-live="polite"></div>
+</section>
+<p class="intro">✨ Viel Spaß beim Üben!</p>
+</main>
+<script>
+document.querySelectorAll('.task').forEach(task=>{
+ const original=[...task.querySelectorAll('.tile')], answer=task.querySelector('.answer'), feedback=task.querySelector('.feedback');
+ let selected=[];
+ function render(){
+  answer.innerHTML='';
+  selected.forEach(btn=>{
+   const b=document.createElement('button');b.type='button';b.className='chosen';b.textContent=btn.textContent+' ×';
+   b.addEventListener('click',()=>{selected=selected.filter(x=>x!==btn);btn.disabled=false;feedback.textContent='';render()});
+   answer.appendChild(b);
+  });
+ }
+ original.forEach(btn=>btn.addEventListener('click',()=>{
+  if(btn.disabled)return;btn.disabled=true;selected.push(btn);feedback.textContent='';render();
+ }));
+ task.querySelector('.check').addEventListener('click',()=>{
+  const sentence=selected.map(b=>b.textContent).join(' ');
+  const ok=sentence===task.dataset.answer;
+  feedback.textContent=ok?'✓ Richtig! Правильно!':'Проверь порядок слов.';
+  feedback.style.color=ok?'#176b45':'#a33b35';
+ });
+ task.querySelector('.reset').addEventListener('click',()=>{
+  selected=[];original.forEach(b=>b.disabled=false);feedback.textContent='';render();
+ });
+});
+</script>
+</body>
+</html>
